@@ -403,12 +403,39 @@ html:not(.js) .hero__slide:not(.is-current) { display: none; }
       rgba(10,10,12,.02) 100%),
     linear-gradient(180deg, rgba(10,10,12,.55) 0%, transparent 26%, transparent 74%, rgba(10,10,12,.72) 100%);
 }
-/* 1カラムになる幅では文字が写真の上に重なるので、全体をやや暗くする */
+/* 縦画面では、写真を上の帯にして、文字はその下の地の上に置く。
+
+   以前は写真を全面に敷いて上から暗くしていたが、文字が縦の25〜95%を
+   占めるため、文字のある場所と写真の見える場所がどうしても重なった。
+   しかも縦長の枠では写真の上下は切れず（横だけ切れる）、顔はたいてい
+   写真の中ほどに写るので、切り抜きをずらしても逃げられない。
+   トップ画像は8枚あり、1枚ごとに顔の位置も違う。
+
+   帯に分けると、どの写真でも文字が顔に重ならない。
+   帯の高さ（40vh）を変えるときは、.hero の padding-top も同じ値にすること。
+   この高さは「無料体験ボタンが画面内に収まる」ぎりぎりで決めている。 */
 @media (max-width: 900px) {
-  .hero__veil {
-    background:
-      linear-gradient(180deg, rgba(10,10,12,.72) 0%, rgba(10,10,12,.46) 34%, rgba(10,10,12,.90) 78%, var(--ink) 100%);
+  .hero {
+    align-items: flex-start;
+    min-height: 0;
+    padding-block: calc(40vh + clamp(1.1rem, 4vw, 1.7rem)) clamp(2.5rem, 7vw, 4rem);
   }
+  .hero__media { bottom: auto; height: 40vh; }
+  .hero__veil {
+    bottom: auto;
+    height: 40vh;
+    /* 上はヘッダーの文字のため、下は地の色へ溶かすため暗くする。
+       あいだは薄くして、写真をそのまま見せる */
+    background:
+      linear-gradient(180deg,
+        rgba(10,10,12,.58) 0%,
+        rgba(10,10,12,.10) 20%,
+        rgba(10,10,12,.10) 58%,
+        rgba(10,10,12,.80) 90%,
+        var(--ink) 100%);
+  }
+  /* 方眼は写真の上でだけ効く飾り。帯が小さいと目障りになるので縦画面では外す */
+  .hero__grid { display: none; }
 }
 .hero__grid {
   position: absolute;
