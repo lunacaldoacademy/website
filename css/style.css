@@ -420,7 +420,11 @@ html:not(.js) .hero__slide:not(.is-current) { display: none; }
     min-height: 0;
     padding-block: calc(40vh + clamp(1.1rem, 4vw, 1.7rem)) clamp(2.5rem, 7vw, 4rem);
   }
-  .hero__media { bottom: auto; height: 40vh; }
+  /* 帯からはみ出さないよう、ここで切る。スライドは scale(1.05) から
+     戻る動きをするので、切らないとその5%分が文字側へこぼれる。
+     以前は写真がヒーロー全体を覆っていて .hero の overflow で
+     切れていたが、帯に縮めたぶん帯自身で切る必要がある */
+  .hero__media { bottom: auto; height: 40vh; overflow: hidden; }
   .hero__veil {
     bottom: auto;
     height: 40vh;
